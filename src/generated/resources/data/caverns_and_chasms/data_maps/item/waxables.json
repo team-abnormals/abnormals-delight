@@ -25,7 +25,7 @@
           "modid": "caverns_and_chasms"
         }
       ],
-      "waxed": "abnormals_delight:oxidized_copper_knife"
+      "waxed": "abnormals_delight:waxed_oxidized_copper_knife"
     },
     "abnormals_delight:weathered_copper_knife": {
       "neoforge:conditions": [

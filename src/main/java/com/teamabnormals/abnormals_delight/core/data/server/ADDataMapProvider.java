@@ -65,6 +65,6 @@ public class ADDataMapProvider extends DataMapProvider {
 				.add(ADItems.COPPER_KNIFE, new WaxableItem(ADItems.WAXED_COPPER_KNIFE.get()), false, ADConditions.CAVERNS_AND_CHASMS_LOADED)
 				.add(ADItems.EXPOSED_COPPER_KNIFE, new WaxableItem(ADItems.WAXED_EXPOSED_COPPER_KNIFE.get()), false, ADConditions.CAVERNS_AND_CHASMS_LOADED)
 				.add(ADItems.WEATHERED_COPPER_KNIFE, new WaxableItem(ADItems.WAXED_WEATHERED_COPPER_KNIFE.get()), false, ADConditions.CAVERNS_AND_CHASMS_LOADED)
-				.add(ADItems.OXIDIZED_COPPER_KNIFE, new WaxableItem(ADItems.OXIDIZED_COPPER_KNIFE.get()), false, ADConditions.CAVERNS_AND_CHASMS_LOADED);
+				.add(ADItems.OXIDIZED_COPPER_KNIFE, new WaxableItem(ADItems.WAXED_OXIDIZED_COPPER_KNIFE.get()), false, ADConditions.CAVERNS_AND_CHASMS_LOADED);
 	}
 }
