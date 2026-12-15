@@ -2,14 +2,12 @@ package com.teamabnormals.abnormals_delight.core.data.server;
 
 import com.teamabnormals.abnormals_delight.core.AbnormalsDelight;
 import com.teamabnormals.abnormals_delight.core.other.ADConditions;
-import com.teamabnormals.abnormals_delight.core.other.ADConstants;
 import com.teamabnormals.abnormals_delight.core.other.tags.ADItemTags;
 import com.teamabnormals.atmospheric.core.other.tags.AtmosphericItemTags;
 import com.teamabnormals.atmospheric.core.registry.AtmosphericItems;
 import com.teamabnormals.autumnity.core.registry.AutumnityBlocks;
 import com.teamabnormals.autumnity.core.registry.AutumnityItems;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
-import com.teamabnormals.boatload.core.api.BoatloadBoatType;
 import com.teamabnormals.buzzier_bees.core.registry.BBBlocks;
 import com.teamabnormals.environmental.core.other.tags.EnvironmentalItemTags;
 import com.teamabnormals.environmental.core.registry.EnvironmentalBlocks;
@@ -24,14 +22,11 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
-import org.apache.commons.lang3.ArrayUtils;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.common.registry.ModItems;
@@ -41,12 +36,11 @@ import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 import vectorwing.farmersdelight.data.recipe.CookingRecipes;
 import vectorwing.farmersdelight.data.recipe.CuttingRecipes;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static com.teamabnormals.abnormals_delight.core.registry.ADItems.*;
-import static net.minecraft.data.recipes.RecipeCategory.*;
+import static net.minecraft.data.recipes.RecipeCategory.FOOD;
+import static net.minecraft.data.recipes.RecipeCategory.MISC;
 
 public class ADRecipeProvider extends BlueprintRecipeProvider implements ADConditions {
 
@@ -59,7 +53,6 @@ public class ADRecipeProvider extends BlueprintRecipeProvider implements ADCondi
 		this.buildMixedRecipes(output);
 		this.buildAtmosphericRecipes(output, ATMOSPHERIC_LOADED);
 		this.buildAutumnityRecipes(output, AUTUMNITY_LOADED);
-		this.buildBoatloadRecipes(output, BOATLOADED);
 		this.buildBuzzierBeesRecipes(output, BUZZIER_BEES_LOADED);
 		this.buildEnvironmentalRecipes(output, ENVIRONMENTAL_LOADED);
 		this.buildIncubationRecipes(output, INCUBATION_LOADED);
@@ -101,20 +94,6 @@ public class ADRecipeProvider extends BlueprintRecipeProvider implements ADCondi
 				.addIngredient(AutumnityBlocks.SNAIL_GOO, 2).addIngredient(CommonTags.Items.CROPS_ONION).addIngredient(Tags.Items.DRINKS_MILK)
 				.unlockedByAnyIngredient(AutumnityBlocks.SNAIL_GOO, AutumnityItems.SNAIL_SHELL_PIECE)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS).save(output.withConditions(conditions));
-	}
-
-	public void buildBoatloadRecipes(RecipeOutput output, ICondition... conditions) {
-		salvageBlockFromVehicle(output, BoatloadBoatType.OAK, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.BIRCH, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.SPRUCE, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.JUNGLE, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.ACACIA, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.DARK_OAK, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.MANGROVE, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.CHERRY, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.BAMBOO, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.CRIMSON, conditions);
-		salvageBlockFromVehicle(output, BoatloadBoatType.WARPED, conditions);
 	}
 
 	public void buildBuzzierBeesRecipes(RecipeOutput output, ICondition... conditions) {
@@ -250,26 +229,6 @@ public class ADRecipeProvider extends BlueprintRecipeProvider implements ADCondi
 				.requires(EnvironmentalItemTags.FOODS_COOKED_DUCK).requires(AtmosphericItemTags.FOODS_PASSION_FRUIT).requires(Items.BOWL).requires(Items.BAKED_POTATO).requires(CommonTags.Items.CROPS_ONION)
 				.unlockedBy("has_cooked_duck", has(EnvironmentalItemTags.FOODS_COOKED_DUCK)).unlockedBy("has_passion_fruit", has(AtmosphericItemTags.FOODS_PASSION_FRUIT))
 				.save(output.withConditions(ATMOSPHERIC_LOADED, ENVIRONMENTAL_LOADED));
-	}
-
-	public static void cabinetRecipe(RecipeOutput output, ItemLike block, ItemLike slab, ItemLike trapdoor, ICondition... conditions) {
-		ShapedRecipeBuilder.shaped(DECORATIONS, block)
-				.pattern("___").pattern("D D").pattern("___").define('_', slab).define('D', trapdoor)
-				.unlockedBy(getHasName(trapdoor), has(trapdoor))
-				.group("fd_cabinet").save(output.withConditions(conditions));
-	}
-
-	private static void salvagePlankFromFurniture(RecipeOutput output, WoodType woodType, ItemLike plank, List<? extends ItemLike> furniture, ICondition... conditions) {
-		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(furniture.stream().map(ItemStack::new)), CuttingRecipes.AXES, plank, 1, 0.75F).salvaging().save(output.withConditions(conditions), ResourceLocation.parse(woodType.name()).withPrefix("salvaging/").withSuffix("_furniture"));
-	}
-
-	private static void salvageBlockFromVehicle(RecipeOutput output, BoatloadBoatType boatType, ICondition... conditions) {
-		if (!boatType.registryName().getNamespace().equals(ADConstants.BOATLOAD) || boatType.fireproof()) {
-			CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(boatType.chestBoat().get()), CuttingRecipes.HOES, boatType.boat().get()).addResult(Items.CHEST).salvaging().save(output.withConditions(conditions));
-		}
-
-		ICondition[] boatloadConditions = Arrays.stream(conditions).anyMatch(condition -> condition == BOATLOADED) ? conditions : ArrayUtils.add(conditions, BOATLOADED);
-		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(boatType.furnaceBoat().get()), CuttingRecipes.HOES, boatType.boat().get()).addResult(Items.FURNACE).salvaging().save(output.withConditions(boatloadConditions));
 	}
 
 	private static void cuttingRecipe(RecipeOutput output, ItemLike input, ItemLike cut, int count, ICondition... conditions) {

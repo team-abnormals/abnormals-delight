@@ -21,7 +21,6 @@ public class ADDataMapProvider extends DataMapProvider {
 				.add(ADItems.CHERRY_COOKIE, new Compostable(0.85F), false)
 				.add(ADItems.MULBERRY_COOKIE, new Compostable(0.85F), false)
 				.add(ADItems.MAPLE_COOKIE, new Compostable(0.85F), false)
-
 				.add(ADItems.VANILLA_CAKE_SLICE, new Compostable(0.85F), false)
 				.add(ADItems.CHOCOLATE_CAKE_SLICE, new Compostable(0.85F), false)
 				.add(ADItems.STRAWBERRY_CAKE_SLICE, new Compostable(0.85F), false)
