@@ -1,7 +1,3 @@
-* Re-enabled Caverns & Chasms integration 
-  * Azalea Cabinet
-  * Silver Knife
-  * Necromium Knife
-* Added Copper Knives when Caverns & Chasms is present
-* Added and fixed many salvaging recipes
-* Fixed Stuffed Pumpkin recipe sometimes being overridden
+* Removed Cabinets & Knife compatibility
+  * These are now added by the respective mod that they come from
+  * All old blocks and items should automatically map to the new ones, but back up your world just in case

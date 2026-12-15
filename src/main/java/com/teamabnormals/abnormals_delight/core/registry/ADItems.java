@@ -1,9 +1,11 @@
 package com.teamabnormals.abnormals_delight.core.registry;
 
-import com.teamabnormals.abnormals_delight.common.item.*;
+import com.teamabnormals.abnormals_delight.common.item.CakeSliceItem;
+import com.teamabnormals.abnormals_delight.common.item.ContainerConsumableItem;
+import com.teamabnormals.abnormals_delight.common.item.NectarItem;
+import com.teamabnormals.abnormals_delight.common.item.SlabdishItem;
 import com.teamabnormals.abnormals_delight.core.AbnormalsDelight;
 import com.teamabnormals.abnormals_delight.core.other.ADConstants;
-import com.teamabnormals.abnormals_delight.core.other.ADItemTiers;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
@@ -19,13 +21,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
 import vectorwing.farmersdelight.common.item.DrinkableItem;
-import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModCreativeTabs;
 import vectorwing.farmersdelight.common.registry.ModEffects;
@@ -39,18 +39,6 @@ import static net.minecraft.world.item.crafting.Ingredient.of;
 
 public class ADItems {
 	public static final ItemSubRegistryHelper ITEMS = AbnormalsDelight.REGISTRY_HELPER.getItemSubHelper();
-
-	public static final DeferredItem<Item> COPPER_KNIFE = ITEMS.createItem("copper_knife", ADItemTiers.createCopperKnife(WeatherState.UNAFFECTED));
-	public static final DeferredItem<Item> EXPOSED_COPPER_KNIFE = ITEMS.createItem("exposed_copper_knife", ADItemTiers.createCopperKnife(WeatherState.EXPOSED));
-	public static final DeferredItem<Item> WEATHERED_COPPER_KNIFE = ITEMS.createItem("weathered_copper_knife", ADItemTiers.createCopperKnife(WeatherState.WEATHERED));
-	public static final DeferredItem<Item> OXIDIZED_COPPER_KNIFE = ITEMS.createItem("oxidized_copper_knife", ADItemTiers.createCopperKnife(WeatherState.OXIDIZED));
-	public static final DeferredItem<Item> WAXED_COPPER_KNIFE = ITEMS.createItem("waxed_copper_knife", ADItemTiers.createCopperKnife());
-	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_KNIFE = ITEMS.createItem("waxed_exposed_copper_knife", ADItemTiers.createCopperKnife());
-	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_KNIFE = ITEMS.createItem("waxed_weathered_copper_knife", ADItemTiers.createCopperKnife());
-	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_KNIFE = ITEMS.createItem("waxed_oxidized_copper_knife", ADItemTiers.createCopperKnife());
-
-	public static final DeferredItem<Item> SILVER_KNIFE = ITEMS.createItem("silver_knife", () -> new KnifeItem(ADItemTiers.SILVER, ModItems.knifeItem(ADItemTiers.SILVER)));
-	public static final DeferredItem<Item> NECROMIUM_KNIFE = ITEMS.createItem("necromium_knife", () -> new KnifeItem(ADItemTiers.NECROMIUM, ModItems.knifeItem(ADItemTiers.NECROMIUM).fireResistant()));
 
 	public static final DeferredItem<Item> DUCK_FILLET = ITEMS.createItem("duck_fillet", () -> new Item(new Item.Properties().food(ADFoods.DUCK_FILLET)));
 	public static final DeferredItem<Item> COOKED_DUCK_FILLET = ITEMS.createItem("cooked_duck_fillet", () -> new Item(new Item.Properties().food(ADFoods.COOKED_DUCK_FILLET)));
@@ -121,9 +109,6 @@ public class ADItems {
 	public static void setupTabEditors() {
 		CreativeModeTabContentsPopulator.mod(AbnormalsDelight.MOD_ID)
 				.tab(ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("farmersdelight", "farmersdelight")))
-				.addItemsAfter(modLoaded(ModItems.FLINT_KNIFE, ADConstants.CAVERNS_AND_CHASMS), COPPER_KNIFE)
-				.addItemsAfter(modLoaded(ModItems.GOLDEN_KNIFE, ADConstants.CAVERNS_AND_CHASMS), SILVER_KNIFE)
-				.addItemsAfter(modLoaded(ModItems.NETHERITE_KNIFE, ADConstants.CAVERNS_AND_CHASMS), NECROMIUM_KNIFE)
 
 				.addItemsAfter(modLoaded(ModItems.CAKE_SLICE, ADConstants.ENVIRONMENTAL), YUCCA_GATEAU_SLICE)
 				.addItemsAfter(modLoaded(ModItems.CAKE_SLICE, ADConstants.NEAPOLITAN), VANILLA_CAKE_SLICE, CHOCOLATE_CAKE_SLICE, STRAWBERRY_CAKE_SLICE, BANANA_CAKE_SLICE, MINT_CAKE_SLICE, ADZUKI_CAKE_SLICE)
@@ -148,14 +133,7 @@ public class ADItems {
 				.addItemsAfter(modLoaded(ModItems.GRILLED_SALMON, ADConstants.UPGRADE_AQUATIC), PIKE_WITH_BEETROOT, PERCH_WITH_MUSHROOMS)
 				.addItemsAfter(modLoaded(ModItems.GRILLED_SALMON, ADConstants.ENVIRONMENTAL), DUCK_NOODLES, SEARED_VENISON, VENISON_WITH_BAMBOO_SHOOTS)
 				.addItemsAfter(modLoaded(ModItems.GRILLED_SALMON, ADConstants.ATMOSPHERIC, ADConstants.ENVIRONMENTAL), PASSION_FRUIT_GLAZED_DUCK)
-				.addItemsAfter(modLoaded(ModItems.GRILLED_SALMON, ADConstants.ATMOSPHERIC), DUNE_PLATTER)
-
-				.addItemsBefore(modLoaded(ModItems.BAMBOO_CABINET, ADConstants.ATMOSPHERIC), ADBlocks.ROSEWOOD_CABINET, ADBlocks.MORADO_CABINET, ADBlocks.YUCCA_CABINET, ADBlocks.LAUREL_CABINET, ADBlocks.ASPEN_CABINET, ADBlocks.KOUSA_CABINET, ADBlocks.GRIMWOOD_CABINET)
-				.addItemsBefore(modLoaded(ModItems.BAMBOO_CABINET, ADConstants.AUTUMNITY), ADBlocks.MAPLE_CABINET)
-				.addItemsBefore(modLoaded(ModItems.BAMBOO_CABINET, ADConstants.CAVERNS_AND_CHASMS), ADBlocks.AZALEA_CABINET)
-				.addItemsBefore(modLoaded(ModItems.BAMBOO_CABINET, ADConstants.ENVIRONMENTAL), ADBlocks.WILLOW_CABINET, ADBlocks.PINE_CABINET, ADBlocks.PLUM_CABINET, ADBlocks.WISTERIA_CABINET)
-				.addItemsBefore(modLoaded(ModItems.BAMBOO_CABINET, ADConstants.UPGRADE_AQUATIC), ADBlocks.DRIFTWOOD_CABINET, ADBlocks.RIVER_CABINET)
-				.addItemsAfter(modLoaded(ModItems.WARPED_CABINET, ADConstants.ENDERGETIC), ADBlocks.POISE_CABINET);
+				.addItemsAfter(modLoaded(ModItems.GRILLED_SALMON, ADConstants.ATMOSPHERIC), DUNE_PLATTER);
 	}
 
 	// TODO: Finish
@@ -174,26 +152,16 @@ public class ADItems {
 				.addItemsBefore(of(Items.FLINT_AND_STEEL), ModItems.FLINT_KNIFE)
 				.addItemsAfter(of(Items.IRON_HOE), ModItems.IRON_KNIFE)
 				.addItemsAfter(of(Items.GOLDEN_HOE), ModItems.GOLDEN_KNIFE)
-				.addItemsAfter(ofID(ADConstants.SILVER_HOE), SILVER_KNIFE)
 				.addItemsAfter(of(Items.DIAMOND_HOE), ModItems.DIAMOND_KNIFE)
 				.addItemsAfter(of(Items.NETHERITE_HOE), ModItems.NETHERITE_KNIFE)
-				.addItemsAfter(ofID(ADConstants.NECROMIUM_HOE), NECROMIUM_KNIFE)
 
 				.predicate(event -> modPredicate(event, COMBAT))
 				.addItemsBefore(of(Items.TRIDENT), ModItems.FLINT_KNIFE, ModItems.IRON_KNIFE, ModItems.GOLDEN_KNIFE)
-				.addItemsBefore(modLoaded(Items.TRIDENT, ADConstants.CAVERNS_AND_CHASMS), SILVER_KNIFE)
 				.addItemsBefore(of(Items.TRIDENT), ModItems.DIAMOND_KNIFE, ModItems.NETHERITE_KNIFE)
-				.addItemsBefore(modLoaded(Items.TRIDENT, ADConstants.CAVERNS_AND_CHASMS), NECROMIUM_KNIFE)
 
 				.predicate(event -> modPredicate(event, FUNCTIONAL_BLOCKS))
 				.addItemsBefore(of(Items.BARREL), ModBlocks.OAK_CABINET, ModBlocks.SPRUCE_CABINET, ModBlocks.BIRCH_CABINET, ModBlocks.JUNGLE_CABINET, ModBlocks.ACACIA_CABINET, ModBlocks.DARK_OAK_CABINET, ModBlocks.MANGROVE_CABINET, ModBlocks.CHERRY_CABINET)
-				.addItemsBefore(modLoaded(Items.BARREL, ADConstants.FARMERS_DELIGHT), ADBlocks.ROSEWOOD_CABINET, ADBlocks.MORADO_CABINET, ADBlocks.YUCCA_CABINET, ADBlocks.LAUREL_CABINET, ADBlocks.ASPEN_CABINET, ADBlocks.KOUSA_CABINET, ADBlocks.GRIMWOOD_CABINET)
-				.addItemsBefore(modLoaded(Items.BARREL, ADConstants.FARMERS_DELIGHT), ADBlocks.MAPLE_CABINET)
-				.addItemsBefore(modLoaded(Items.BARREL, ADConstants.FARMERS_DELIGHT), ADBlocks.AZALEA_CABINET)
-				.addItemsBefore(modLoaded(Items.BARREL, ADConstants.FARMERS_DELIGHT), ADBlocks.WILLOW_CABINET, ADBlocks.PINE_CABINET, ADBlocks.PLUM_CABINET, ADBlocks.WISTERIA_CABINET)
-				.addItemsBefore(modLoaded(Items.BARREL, ADConstants.FARMERS_DELIGHT), ADBlocks.DRIFTWOOD_CABINET, ADBlocks.RIVER_CABINET)
-				.addItemsBefore(modLoaded(Items.BARREL), ModBlocks.BAMBOO_CABINET, ModBlocks.CRIMSON_CABINET, ModBlocks.WARPED_CABINET)
-				.addItemsBefore(modLoaded(Items.BARREL, ADConstants.FARMERS_DELIGHT), ADBlocks.POISE_CABINET);
+				.addItemsBefore(modLoaded(Items.BARREL), ModBlocks.BAMBOO_CABINET, ModBlocks.CRIMSON_CABINET, ModBlocks.WARPED_CABINET);
 	}
 
 	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {

@@ -11,9 +11,9 @@ public class ADConstants {
 	public static final String AUTUMNITY = "autumnity";
 	public static final String BOATLOAD = "boatload";
 	public static final String BUZZIER_BEES = "buzzier_bees";
+	public static final String CAVERNS_AND_CHASMS = "caverns_and_chasms";
 	public static final String ENDERGETIC = "endergetic";
 	public static final String ENVIRONMENTAL = "environmental";
-	public static final String CAVERNS_AND_CHASMS = "caverns_and_chasms";
 	public static final String INCUBATION = "incubation";
 	public static final String NEAPOLITAN = "neapolitan";
 	public static final String PET_CEMETERY = "pet_cemetery";
@@ -26,10 +26,7 @@ public class ADConstants {
 	public static final ResourceLocation YUCCA_GATEAU = ResourceLocation.fromNamespaceAndPath(ATMOSPHERIC, "yucca_gateau");
 	public static final ResourceLocation SNAIL_SHELL_PIECE = ResourceLocation.fromNamespaceAndPath(AUTUMNITY, "snail_shell_piece");
 	public static final ResourceLocation SOUL_CANDLE_CAKE = ResourceLocation.fromNamespaceAndPath(BUZZIER_BEES, "soul_candle_cake");
-	public static final ResourceLocation CUPRIC_CANDLE_CAKE = ResourceLocation.fromNamespaceAndPath(CAVERNS_AND_CHASMS, "cupric_candle_cake");
-	public static final ResourceLocation LAVA_LAMP = ResourceLocation.fromNamespaceAndPath(CAVERNS_AND_CHASMS, "lava_lamp");
-	public static final ResourceLocation NECROMIUM_HOE = ResourceLocation.fromNamespaceAndPath(CAVERNS_AND_CHASMS, "necromium_hoe");
-	public static final ResourceLocation SILVER_HOE = ResourceLocation.fromNamespaceAndPath(CAVERNS_AND_CHASMS, "silver_hoe");
+	public static final ResourceLocation CUPRIC_CANDLE_CAKE = ResourceLocation.fromNamespaceAndPath(BUZZIER_BEES, "cupric_candle_cake");
 	public static final ResourceLocation POISMOSS = ResourceLocation.fromNamespaceAndPath(ENDERGETIC, "poismoss");
 	public static final ResourceLocation EUMUS_POISMOSS = ResourceLocation.fromNamespaceAndPath(ENDERGETIC, "eumus_poismoss");
 	public static final ResourceLocation DUCKWEED = ResourceLocation.fromNamespaceAndPath(ENVIRONMENTAL, "duckweed");
@@ -39,9 +36,6 @@ public class ADConstants {
 	public static final ResourceLocation BANANA_CAKE = ResourceLocation.fromNamespaceAndPath(NEAPOLITAN, "banana_cake");
 	public static final ResourceLocation MINT_CAKE = ResourceLocation.fromNamespaceAndPath(NEAPOLITAN, "mint_cake");
 	public static final ResourceLocation ADZUKI_CAKE = ResourceLocation.fromNamespaceAndPath(NEAPOLITAN, "adzuki_cake");
-
-	// Tags
-	public static final ResourceLocation BRAZIERS = ResourceLocation.fromNamespaceAndPath(CAVERNS_AND_CHASMS, "braziers");
 
 	// EntityTypes
 	public static final ResourceLocation TURKEY = ResourceLocation.fromNamespaceAndPath(AUTUMNITY, "turkey");

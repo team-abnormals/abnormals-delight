@@ -14,12 +14,11 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.registry.ModItems;
-import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 
-import static com.teamabnormals.abnormals_delight.core.other.tags.ADItemTags.*;
+import static com.teamabnormals.abnormals_delight.core.other.tags.ADItemTags.SLABDISH_INGREDIENTS;
 import static com.teamabnormals.abnormals_delight.core.registry.ADItems.*;
 
 public class ADItemTagsProvider extends ItemTagsProvider {
@@ -30,7 +29,6 @@ public class ADItemTagsProvider extends ItemTagsProvider {
 
 	@Override
 	protected void addTags(Provider provider) {
-		this.copy(ModTags.Blocks.CABINETS_WOODEN, ModTags.Items.CABINETS_WOODEN);
 		this.tag(SLABDISH_INGREDIENTS).add(Items.LILY_PAD, Items.SEAGRASS, ModItems.RICE_PANICLE.get()).addOptional(ADConstants.DUCKWEED);
 
 		this.tag(ItemTags.MEAT).add(DUCK_FILLET.get(), COOKED_DUCK_FILLET.get(), VENISON_SHANKS.get(), COOKED_VENISON_SHANKS.get(), MAPLE_GLAZED_BACON.get());
@@ -47,12 +45,8 @@ public class ADItemTagsProvider extends ItemTagsProvider {
 		this.tag(UAItemTags.FOODS_RAW_PERCH).add(PERCH_SLICE.get());
 		this.tag(UAItemTags.FOODS_RAW_PIKE).add(PIKE_SLICE.get());
 
-		this.tag(COPPER_KNIVES).add(COPPER_KNIFE.get(), EXPOSED_COPPER_KNIFE.get(), WEATHERED_COPPER_KNIFE.get(), OXIDIZED_COPPER_KNIFE.get(), WAXED_COPPER_KNIFE.get(), WAXED_EXPOSED_COPPER_KNIFE.get(), WAXED_WEATHERED_COPPER_KNIFE.get(), WAXED_OXIDIZED_COPPER_KNIFE.get());
-		this.tag(CommonTags.Items.TOOLS_KNIFE).addTag(COPPER_KNIVES).add(SILVER_KNIFE.get(), NECROMIUM_KNIFE.get());
-
 		this.tag(Tags.Items.FOODS_COOKIE).add(CHERRY_COOKIE.get(), MAPLE_COOKIE.get(), MULBERRY_COOKIE.get());
 
-		this.tag(ModTags.Items.KNIVES).addTag(COPPER_KNIVES).add(SILVER_KNIFE.get(), NECROMIUM_KNIFE.get());
 		this.tag(ModTags.Items.MEALS).add(SEARED_VENISON.get(), PASSION_FRUIT_GLAZED_DUCK.get(), DUNE_PLATTER.get(), DUCK_NOODLES.get(), PERCH_WITH_MUSHROOMS.get(), PIKE_WITH_BEETROOT.get(), VENISON_WITH_BAMBOO_SHOOTS.get());
 		this.tag(ModTags.Items.DRINKS).add(CHERRY_CREAM_SODA.get(), PASSION_ALOE_NECTAR.get(), PICKERELWEED_JUICE.get());
 

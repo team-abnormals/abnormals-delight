@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "abnormals_delight:block/rosewood_cabinet_front",
-    "side": "abnormals_delight:block/rosewood_cabinet_side",
-    "top": "abnormals_delight:block/rosewood_cabinet_top"
-  }
-}
